@@ -1,12 +1,68 @@
-/*
-  Специально для светлой темы при наличии класса.
-  Здесь окажутся стили, которые нужно переопределить принудительно,
-  переключая тему
-*/
-
+/* Светлая тема по кнопке «День» */
 :root.theme-light {
-  /* сохраните этот селектор в приведённом виде.
-    Так стили написанные ниже будут иметь больший вес,
-    чем стили в медиазапросе предпочтений пользователя
-  */
+  --background-image: url('../images/cover-image-light.png');
+  --background-color: #FFF1F7;
+  --accent-color: #FF8DCB;
+  --border_text_color: #353430;
+  --title-color: #FFC2E6;
+  --text-color: #353430;
+}
+
+:root.theme-light .decorated-zone::before {
+  border-top-color: var(--border_text_color, #353430);
+  border-right-color: var(--border_text_color, #353430);
+}
+
+:root.theme-light .decorated-zone::after {
+  border-left-color: var(--border_text_color, #353430);
+  border-bottom-color: var(--border_text_color, #353430);
+}
+
+:root.theme-light .header_decoration {
+  display: none;
+}
+
+:root.theme-light .header__subtitle,
+:root.theme-light .header__theme-menu-button,
+:root.theme-light .content-section__title,
+:root.theme-light .content-section__text,
+:root.theme-light .content-section__subtitle,
+:root.theme-light .content-section__subsubtitle {
+  color: var(--border_text_color);
+}
+
+
+/* Светлая системная тема для режима «Авто» */
+@media (prefers-color-scheme: light) {
+  :root {
+    --background-image: url('../images/cover-image-light.png');
+    --background-color: #FFF1F7;
+    --accent-color: #FF8DCB;
+    --border_text_color: #353430;
+    --title-color: #FFC2E6;
+    --text-color: #353430;
+  }
+
+  :root:not(.theme-dark) .header_decoration {
+    display: none;
+  }
+
+  :root:not(.theme-dark) .decorated-zone::before {
+    border-top-color: var(--border_text_color, #353430);
+    border-right-color: var(--border_text_color, #353430);
+  }
+
+  :root:not(.theme-dark) .decorated-zone::after {
+    border-left-color: var(--border_text_color, #353430);
+    border-bottom-color: var(--border_text_color, #353430);
+  }
+
+  :root:not(.theme-dark) .header__subtitle,
+  :root:not(.theme-dark) .header__theme-menu-button,
+  :root:not(.theme-dark) .content-section__title,
+  :root:not(.theme-dark) .content-section__text,
+  :root:not(.theme-dark) .content-section__subtitle,
+  :root:not(.theme-dark) .content-section__subsubtitle {
+    color: var(--border_text_color);
+  }
 }
