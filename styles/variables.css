@@ -1,6 +1,7 @@
 /* Общие переменные и значения тёмной темы по умолчанию (dark+auto)*/
 
 :root {
+  --font-family: 'IBM Plex mono', monospace;
   --background-image: url('../images/cover-image-dark.png');
   --background-color: #000028;
   --accent-color: #FF0070;
